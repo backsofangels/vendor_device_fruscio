@@ -1,14 +1,15 @@
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := NosferatuLauncher
+LOCAL_MODULE := Fruscio
 LOCAL_MODULE_TAGS := optional
-LOCAL_SRC_FILES := NosferatuLauncher.apk
+LOCAL_SRC_FILES := Fruscio.apk
 LOCAL_MODULE_CLASS := APPS
 LOCAL_MODULE_SUFFIX := $(COMMON_ANDROID_PACKAGE_SUFFIX)
-LOCAL_CERTIFICATE := platform
-LOCAL_PRIVILEGED_MODULE := true
-
+LOCAL_CERTIFICATE := PRESIGNED
+# Dexpreopt would strip classes.dex and break the APK signature, blocking later updates.
+LOCAL_DEX_PREOPT := false
+# Strips unused AOSP apps. Launcher2 stays as HOME: move this list to the new launcher.
 LOCAL_OVERRIDES_PACKAGES := \
     Email \
     Exchange2 \

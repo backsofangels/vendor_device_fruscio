@@ -8,6 +8,8 @@ LOCAL_SRC_FILES := koreader-android-x86-v2025.10.apk
 LOCAL_MODULE_CLASS := APPS
 LOCAL_MODULE_SUFFIX := $(COMMON_ANDROID_PACKAGE_SUFFIX)
 LOCAL_CERTIFICATE := PRESIGNED
+# The libs are x86 only: without this an x86_64 build installs them as 64 bit.
+LOCAL_MULTILIB := 32
 
 LOCAL_PREBUILT_JNI_LIBS := \
     lib/x86/libioctl.so \
